@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Легенда Движа</title>
+  <circle cx="50" cy="48" r="42.5" fill="#ac7861"/>
+  <circle cx="50" cy="48" r="39.5" fill="#2a1e1d" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.081" d="M22 33Q21 29 25 31L39 42L48 24Q50 20 52 24L61 42L75 31Q79 29 78 33L72 63H28Z"/>
+    <path data-tone="gold" fill="#dba777" fill-rule="evenodd" data-depth="0.066" data-base="0.116" d="M28 62H72L77 68L74 75H26L23 68Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.033" data-base="0.168" d="M50 44L56 51L50 58L44 51Z"/>
+  </g>
+</svg>

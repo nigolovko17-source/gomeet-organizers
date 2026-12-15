@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="rim" x2=".7" y2="1">
+      <stop stop-color="#777874"/><stop offset=".45" stop-color="#424242"/><stop offset="1" stop-color="#262626"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="38" fill="url(#rim)"/>
+  <circle cx="50" cy="50" r="33" fill="#191919" stroke="#080808" stroke-width="1.5"/>
+  <!-- The overlapping tickets follow the silhouettes and punched edges of the October master. -->
+  <g fill="#f1e6d2">
+    <path fill="#d8c4a7" data-tone="silver" d="M16.8 29.5L22.4 27.2Q24.5 30.6 28 29.1Q31.5 27.7 30.7 24.1L41.3 20L59.7 62.4L50.3 66.1Q48 62.9 44.5 64.2Q41 65.6 41.2 69.6L32.7 73.2Q32 73.5 31.6 72.4L24.9 55.1C30.1 52.9 28 44.8 22 45.1L16.1 31.3Q15.6 30.2 16.8 29.5Z"/>
+    <path fill="#d8c4a7" data-tone="silver" d="M62.5 20.5L72.1 23.9Q71.7 27.8 75.1 29Q78.7 30.1 80.6 26.8L85 28.5Q86.1 28.9 85.8 30.4L82.6 44.7C76.6 44.1 75 52.2 80 54.2L76 72.8Q75.7 74 74.5 73.6L64.5 70.2Q65 66.3 61.5 65.2Q58 64 56.2 67.1L49.6 64.8Z"/>
+    <path d="M36.6 17.6H45C46.5 24.3 54.7 24.3 56.3 17.6H64.4Q66.2 17.6 66.3 19.5L67 40.5C61.5 41.4 61.4 49.3 67.5 51.2L68.3 76Q68.4 77.5 66.8 77.6L59 77.9C58 71.6 50 71.8 49 78.2L39.4 78.6Q37.6 78.7 37.6 76.9L37.1 52.1C43.2 50.9 42.7 41.6 36.8 40.9L35.6 19.4Q35.5 17.6 36.6 17.6Z"/>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <meta name="color-scheme" content="dark">
+  <title>GoMeet · Появление достижения</title>
+  <link rel="icon" href="assets/gm-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=17">
+  <script src="motion.js?v=26" type="module"></script>
+  <noscript><style>.entry { opacity: 1; }</style></noscript>
+</head>
+<body>
+  <main class="app" aria-label="GoMeet, достижения">
+    <header class="topbar">
+      <button type="button" class="back" id="back" aria-label="К достижениям">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+      </button>
+      <p class="export-status" id="export-status" role="status"></p>
+      <img class="brand" src="assets/gm-mark.svg" width="31" height="31" alt="GoMeet">
+    </header>
+
+    <section id="detail" class="detail" aria-labelledby="achievement-title">
+      <div class="detail-content">
+        <p class="received" id="received">Достижение получено</p>
+        <div class="token" id="token" role="slider" tabindex="0" aria-label="Наклонить жетон «Проверено»" aria-valuemin="-24" aria-valuemax="24" aria-valuenow="-8" aria-valuetext="Наклон −8°" aria-describedby="rotation-help keyboard-help">
+          <span class="reveal-aura" id="reveal-aura" aria-hidden="true"></span>
+          <span class="reveal-trace" id="reveal-trace" aria-hidden="true"></span>
+          <div class="entry" id="entry">
+            <canvas class="token-volume" id="token-volume" aria-hidden="true"></canvas>
+            <div class="rotor" id="rotor">
+              <span class="coin-back" aria-hidden="true"></span>
+              <span class="coin-edge" id="coin-edge" aria-hidden="true"></span>
+              <div class="coin-front">
+                <img class="emblem" id="emblem" src="assets/verified-master.svg" width="192" height="192" alt="" draggable="false">
+                <span class="reveal-cover" id="reveal-cover" aria-hidden="true"></span>
+                <span class="face-reflection" aria-hidden="true"></span>
+                <span class="face-sweep" id="face-sweep" aria-hidden="true"></span>
+                <span class="idle-sheen" aria-hidden="true"></span>
+                <span class="rim-reflection" aria-hidden="true"></span>
+                <span class="idle-rim" aria-hidden="true"></span>
+                <span class="rim-light" id="rim-light" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="detail-copy" class="detail-copy">
+          <h1 id="achievement-title" tabindex="-1">Проверено</h1>
+          <p class="description" id="achievement-description">Проверка организатора пройдена.</p>
+          <p class="rotation-help" id="rotation-help">Потяните влево или вправо</p>
+          <div class="detail-options">
+            <button class="shimmer-toggle" id="shimmer-toggle" type="button" aria-pressed="true">Остановить блик</button>
+            <a class="shimmer-toggle" id="closeup-toggle" href="?view=closeup">Крупный план</a>
+            <button class="shimmer-toggle" id="download-badge" type="button">Скачать GLB</button>
+          </div>
+        </div>
+        <span class="sr-only" id="keyboard-help">Стрелки слегка наклоняют жетон. Home возвращает исходное положение.</span>
+      </div>
+    </section>
+
+    <section class="collection" id="collection" aria-labelledby="collection-title" hidden>
+      <div class="collection-heading">
+        <h1 id="collection-title" tabindex="-1">Достижения</h1>
+        <button class="collection-export" id="download-collection" type="button">Скачать 31 GLB (.zip)</button>
+      </div>
+      <div class="collection-switch" role="group" aria-label="Выбрать коллекцию">
+        <button type="button" data-group="guest" aria-pressed="false">Участник</button>
+        <button type="button" data-group="organizer" aria-pressed="false">Организатор</button>
+      </div>
+      <div id="collection-sections"></div>
+    </section>
+
+    <footer class="controls" id="controls">
+      <fieldset class="variants" aria-label="Появление жетона">
+        <legend class="sr-only">Появление жетона</legend>
+        <label><input type="radio" name="entrance" value="stamp"><span>Печать</span></label>
+        <label><input type="radio" name="entrance" value="turn"><span>Поворот</span></label>
+        <label><input type="radio" name="entrance" value="combined" checked><span>Сборка</span></label>
+      </fieldset>
+      <button class="replay" id="replay" type="button">Повторить появление</button>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>У истоков</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.078" data-base="0.12" d="M22 66Q22 62 26 62H74Q79 62 79 66V75H22Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.087" d="M26 28L29 25H41V66H26Z M62 25H73L76 28V66H62Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.025" data-base="0.178" d="M26 28L29 25V62H26Z M73 25L76 28V62H73Z"/>
+  </g>
+</svg>

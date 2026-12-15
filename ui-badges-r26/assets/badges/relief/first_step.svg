@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Первый шаг</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.068" d="M52 22C58 17 66 18 70 23C75 30 69 37 63 43C59 47 56 51 54 55C52 60 47 60 43 57C39 54 38 51 40 46L44 37C46 30 47 26 52 22ZM53 29Q52 28 51 30Q50 31 52 33L61 38Q63 39 64 37Q65 35 63 34ZM48 39Q47 38 46 40Q45 41 47 43L55 48Q57 49 58 47Q59 45 57 44Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.05" d="M20 68L37 61H77L61 68Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.05" d="M20 70H60V77H22Q20 77 20 75Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.05" d="M62 70L77 63V70L62 77Z"/>
+  </g>
+</svg>

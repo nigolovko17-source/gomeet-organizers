@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 184">
+  <g transform="translate(26 22) scale(1.4)">
+    <path data-tone="gold" fill="#d3a273" d="M32 59A18 18 0 0 1 68 59Z"/>
+    <path data-tone="enamel" fill="#ebe2d0" d="M48 23Q48 21 50 21Q52 21 52 23V31Q52 33 50 33Q48 33 48 31Z M26 31Q27 29 29 31L35 37Q36 39 34 40Q33 41 31 39L26 34Q25 33 26 31Z M71 31Q73 29 74 31Q76 33 74 35L68 40Q66 41 65 39Q64 38 66 36Z"/>
+    <path data-tone="enamel" fill="#ebe2d0" d="M24 63H76Q79 63 79 66Q79 69 76 69H24Q21 69 21 66Q21 63 24 63Z"/>
+    <path data-tone="gold" fill="#d3a273" d="M24 72H76L71 77H29Z"/>
+  </g>
+</svg>

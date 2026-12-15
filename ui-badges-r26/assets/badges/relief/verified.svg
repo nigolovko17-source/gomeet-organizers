@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Проверен</title>
+  <circle cx="50" cy="48" r="42.5" fill="#ac7861"/>
+  <circle cx="50" cy="48" r="39.5" fill="#2a1e1d" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="gold" fill="#dba777" fill-rule="evenodd" data-depth="0.065" d="M50 17A33 33 0 1 0 50 83A33 33 0 1 0 50 17ZM50 26A24 24 0 1 1 50 74A24 24 0 1 1 50 26Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.086" d="M35 47Q37 45 40 47L47 54L62 38Q65 35 68 38Q71 41 68 44L51 64Q48 67 45 64L34 53Q31 50 35 47Z"/>
+  </g>
+</svg>

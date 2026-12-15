@@ -1,0 +1,64 @@
+html body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+#root { min-height: 0; }
+
+.demo-strip {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding-top: env(safe-area-inset-top, 0);
+  background: #121110;
+}
+
+.demo-strip button {
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 0;
+  background: transparent;
+  color: #efebe7;
+  font: 500 12px/1.3 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+#demo-guide {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 20px;
+  border: 1px solid #625852;
+  border-radius: 20px;
+  background: #211e1c;
+  color: #f7f3ef;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+#demo-guide::backdrop { background: rgb(0 0 0 / 65%); }
+#demo-guide h1 { margin: 0; font-size: 24px; }
+#demo-guide nav { display: grid; margin: 12px 0; }
+#demo-guide :is(a, button, input) {
+  box-sizing: border-box;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+}
+
+#demo-guide :is(a, button) { cursor: pointer; }
+#demo-guide a { display: flex; align-items: center; text-underline-offset: 3px; }
+#demo-guide :is(button, input) {
+  padding: 6px 12px;
+  border: 1px solid #746a64;
+  border-radius: 10px;
+  background: #302a26;
+}
+
+#demo-guide input { display: block; width: 100%; margin: 4px 0 8px; }
+#demo-guide form button { width: 100%; background: #f7f3ef; color: #211e1c; }
+#demo-error { padding: 16px; color: #f7f3ef; background: #211e1c; }
+#demo-error a { color: inherit; }
+#demo-guide :focus-visible, .demo-strip button:focus-visible { outline: 2px solid #f7f3ef; outline-offset: -2px; }

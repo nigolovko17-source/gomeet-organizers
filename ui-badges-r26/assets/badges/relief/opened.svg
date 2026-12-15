@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Открыл движ</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.067" d="M25 73Q28 68 37 68Q46 68 49 73L51 77Q36 81 24 77Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.073" d="M32.8 29H39.5V72Q36 73.5 32.8 71.5Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.066" data-base="0.121" d="M38.5 30C49 21 59 33 71 29L84 25L71 40L84 53C74 56 65 53 58 50C50 46 45 50 38.5 55Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.071" d="M30.8 25a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0Z"/>
+  </g>
+</svg>

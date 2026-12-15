@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Первый в городе</title>
+  <circle cx="50" cy="48" r="42.5" fill="#ac7861"/>
+  <circle cx="50" cy="48" r="39.5" fill="#2a1e1d" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.058" d="M22 66H30V56H37V66H63V56H70V66H78V74H22Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.086" data-base="0.114" d="M50 19C64 19 73 28 73 40C73 52 60 64 50 75C40 64 27 52 27 40C27 28 36 19 50 19ZM50 29A10 10 0 1 0 50 49A10 10 0 1 0 50 29Z"/>
+  </g>
+</svg>

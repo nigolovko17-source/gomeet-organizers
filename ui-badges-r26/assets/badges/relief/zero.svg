@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Нулевой</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.069" d="M22 28H78Q82 28 82 32V68Q82 73 78 73H22Q18 73 18 68V32Q18 28 22 28ZM28 37V64H72V37Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.074" d="M31 43L35 39L50 51L35 62L31 58L40 51Z M52 56H68V61H52Z"/>
+  </g>
+</svg>

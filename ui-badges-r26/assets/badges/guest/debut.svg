@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="rim" x2=".7" y2="1">
+      <stop stop-color="#777874"/><stop offset=".45" stop-color="#424242"/><stop offset="1" stop-color="#262626"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="38" fill="url(#rim)"/>
+  <circle cx="50" cy="50" r="33" fill="#191919" stroke="#080808" stroke-width="1.5"/>
+  <!-- Relief traced from the October portal master, in extrusion order. -->
+  <g fill="#f1e6d2">
+    <path d="M30.5 69V35C30.5 26 36.5 20.5 44.5 15L61.5 21.5Q63 22 63 24V59L57 57V32C57 25.5 53 22.5 48.5 22.5C43 22.5 40 27 40 32.5V64.5Z"/>
+    <path d="M41 59.5L57.5 57.5L85 69.5Q79 80 66 87Z"/>
+    <path d="M71.5 19.5C72.5 25 73.5 26 77 27.5C73.5 29 72.5 30 71.5 35.5C70.5 30 69.5 29 66 27.5C69.5 26 70.5 25 71.5 19.5Z" fill="#e5e7e9" data-tone="silver"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Душа компании</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.067" d="M18 61C18 53 25 49 33 49Q40 49 43 54L36 69Q25 72 18 67Z M82 61C82 53 75 49 67 49Q60 49 57 54L64 69Q75 72 82 67Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.069" d="M20.0 40a8.0 8.0 0 1 0 16.0 0a8.0 8.0 0 1 0 -16.0 0Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.069" d="M64.0 40a8.0 8.0 0 1 0 16.0 0a8.0 8.0 0 1 0 -16.0 0Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.087" data-base="0.112" d="M32 69V59C32 51 40 47 50 47S68 51 68 59V69Q55 76 32 69Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.086" data-base="0.112" d="M38.8 34a11.2 11.2 0 1 0 22.4 0a11.2 11.2 0 1 0 -22.4 0Z"/>
+  </g>
+</svg>

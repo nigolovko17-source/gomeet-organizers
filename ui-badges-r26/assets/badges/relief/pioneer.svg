@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Первопроходец</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.052" d="M50 18A32 32 0 1 0 50 82A32 32 0 1 0 50 18ZM50 23A27 27 0 1 1 50 77A27 27 0 1 1 50 23Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.086" d="M66 29L55 53L44 47Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.078" d="M44 47L55 53L34 71Z"/>
+    <path data-tone="glint" fill="#f7ead8" fill-rule="evenodd" data-depth="0.039" data-base="0.168" d="M45.8 50a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0Z"/>
+  </g>
+</svg>

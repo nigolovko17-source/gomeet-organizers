@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Погнали!</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.087" d="M26 25H74L79 30V42C69 42 69 56 79 57V72L75 77H26L21 72V57C31 56 31 43 21 42V30ZM57 29L39 55H49L44 73L63 48H52L61 29Z"/>
+  </g>
+</svg>

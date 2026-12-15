@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Амбассадор</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.067" d="M34 53L44 52L49 68Q50 71 46 73L39 75Q36 76 35 73L29 56Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.08" d="M29 39C43 39 58 34 70 26C65 37 65 58 70 70C56 62 44 58 29 58C21 57 18 53 18 48C18 42 22 39 29 39Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.031" data-base="0.166" d="M29 39C25 46 26 52 29 58L25 57Q20 48 25 40Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.083" data-base="0.119" d="M72 22C81 22 84 37 84 48S81 74 72 74C64 74 60 59 60 48S64 22 72 22ZM72 27C77 27 80 39 80 48S77 69 72 69C67 69 64 58 64 48S67 27 72 27Z"/>
+  </g>
+</svg>

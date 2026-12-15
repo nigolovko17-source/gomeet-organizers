@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>В деле</title>
+  <circle cx="50" cy="48" r="42.5" fill="#ac7861"/>
+  <circle cx="50" cy="48" r="39.5" fill="#2a1e1d" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="gold" fill="#dba777" fill-rule="evenodd" data-depth="0.051" d="M27 25L32 30Q15 50 32 70L27 75Q4 50 27 25Z M73 25Q96 50 73 75L68 70Q85 50 68 30Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.062" d="M36 34L41 39Q33 50 41 61L36 66Q23 50 36 34Z M64 34Q77 50 64 66L59 61Q67 50 59 39Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.088" d="M42 50a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Свой</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.092" d="M54 17L25 52Q23 55 27 55H45L37 81Q36 85 40 83L76 45Q79 42 75 42H56L63 20Q64 17 61 17Z"/>
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.025" data-base="0.18" d="M54 17H61Q64 17 63 20L56 42H49Z M45 55H52L39 81L37 81Z"/>
+  </g>
+</svg>

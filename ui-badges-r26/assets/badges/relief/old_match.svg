@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Мэтч</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth=".078" transform="translate(-11 -10) rotate(-39 50 50)" d="M50 26C60 26 65 32 65 41V59C65 68 60 74 50 74S35 68 35 59V41C35 32 40 26 50 26ZM50 34C45 34 43 37 43 42V58C43 63 45 66 50 66S57 63 57 58V42C57 37 55 34 50 34Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-base=".136" data-depth=".072" transform="translate(11 10) rotate(-34 50 50)" d="M50 26C60 26 65 32 65 41V59C65 68 60 74 50 74S35 68 35 59V41C35 32 40 26 50 26ZM50 34C45 34 43 37 43 42V58C43 63 45 66 50 66S57 63 57 58V42C57 37 55 34 50 34Z"/>
+    <path data-tone="silver" fill="#d8c4a7" data-base=".171" data-depth=".05" transform="translate(-11 -10) rotate(-39 50 50)" d="M57 50H65V59Q65 63 63 67L56 63Q57 60 57 57Z"/>
+  </g>
+</svg>

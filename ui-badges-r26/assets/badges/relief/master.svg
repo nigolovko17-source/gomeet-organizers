@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Мастер</title>
+  <circle cx="50" cy="48" r="42.5" fill="#ac7861"/>
+  <circle cx="50" cy="48" r="39.5" fill="#2a1e1d" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.077" d="M50 16Q52 16 53 19L60 39L81 39Q85 39 83 43L66 55L72 75Q73 79 69 77L50 64L31 77Q27 79 28 75L34 55L17 43Q15 39 19 39L40 39L47 19Q48 16 50 16Z"/>
+    <path data-tone="gold" fill="#dba777" fill-rule="evenodd" data-depth="0.035" data-base="0.17" d="M50 29L55 43L71 43L58 52L63 66L50 57Z"/>
+  </g>
+</svg>

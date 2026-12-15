@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Исследователь</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth=".078" d="M50 13L61 39L87 49L61 59L50 84L39 59L13 49L39 39ZM50 37L39 49L50 62L61 49Z"/>
+    <path data-tone="silver" fill="#d8c4a7" data-base=".181" data-depth=".014" d="M50 13L61 39L61 49L50 37Z M87 49L61 59L50 62L61 49Z M50 84L39 59L39 49L50 62Z M13 49L39 39L50 37L39 49Z"/>
+  </g>
+</svg>

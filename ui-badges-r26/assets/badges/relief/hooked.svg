@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Втянулся</title>
+  <circle cx="50" cy="48" r="42.5" fill="#797571"/>
+  <circle cx="50" cy="48" r="39.5" fill="#1d1c1b" stroke="#121110" stroke-width="1.4"/>
+  <g data-relief="">
+    <path data-tone="silver" fill="#d8c4a7" fill-rule="evenodd" data-depth="0.072" d="M20 64Q20 62 22 62H37V75H22Q20 75 20 73Z M41 52Q41 50 43 50H57V75H41Z M61 40Q61 38 63 38H78Q80 38 80 40V73Q80 75 78 75H61Z"/>
+    <path data-tone="enamel" fill="#f1e6d2" fill-rule="evenodd" data-depth="0.083" data-base="0.12" d="M23 52L41 36L49 42L65 27H58V21H78V40H71V32L49 52L41 46L28 58Z"/>
+  </g>
+</svg>

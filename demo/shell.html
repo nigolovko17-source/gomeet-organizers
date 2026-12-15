@@ -1,0 +1,19 @@
+<div id="demo-shell" class="demo-strip" data-app="__APP_SCRIPT__">
+  <button type="button" id="demo-guide-open" aria-haspopup="dialog">Демо · учебные данные</button>
+</div>
+<dialog id="demo-guide" aria-labelledby="demo-guide-title">
+  <h1 id="demo-guide-title">Демо кабинета</h1>
+  <p>Откройте событие, попробуйте редактор или посмотрите статистику. Черновики и отметки входа сбрасываются после перезагрузки страницы.</p>
+  <p>Для ручной проверки на вкладке «Вход» используйте учебный билет события «Северное сияние».</p>
+  <label for="demo-ticket-code">Код учебного билета</label>
+  <input id="demo-ticket-code" readonly>
+  <button type="button" id="demo-copy-ticket">Скопировать код</button>
+  <span id="demo-copy-status" role="status"></span>
+  <nav aria-label="Сценарии демо">
+    <a href="/organizer/events/">Мои события</a>
+    <a href="/organizer/summary/">Сводка</a>
+    <a id="demo-entry" href="/organizer/scan/">Проверить билет</a>
+  </nav>
+  <form method="dialog"><button type="submit">Готово</button></form>
+</dialog>
+<p id="demo-error" role="alert" hidden>Не удалось запустить демо. <a href="/">Открыть заново</a></p>
