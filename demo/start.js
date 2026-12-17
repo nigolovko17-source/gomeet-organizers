@@ -1,5 +1,5 @@
-import { createFixture } from './fixture.js';
-import { eventIds, ticketCodes } from './entry-fixture.js';
+import { createFixture } from './fixture.js?v=b6a261c1c3cc';
+import { eventIds, ticketCodes } from './entry-fixture.js?v=b6a261c1c3cc';
 
 const fixture = createFixture();
 const fetchResource = window.fetch.bind(window);
@@ -76,7 +76,7 @@ history.replaceState(history.state, '', route + (params.size ? '?' + params : ''
 document.querySelector('#demo-guide-open').addEventListener('click', () => {
   document.querySelector('#demo-guide').showModal();
 });
-document.querySelector('#demo-entry').href = '/entry/?eventId=' + eventIds.main;
+document.querySelector('#demo-entry').href = '/organizer/scan/?eventId=' + eventIds.main;
 document.querySelector('#demo-ticket-code').value = ticketCodes.direct;
 document.querySelector('#demo-copy-ticket').addEventListener('click', async () => {
   const code = document.querySelector('#demo-ticket-code');

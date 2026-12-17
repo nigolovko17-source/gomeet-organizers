@@ -1,7 +1,7 @@
 {
-  "webRelease": "315ea4e15932",
-  "webSource": "7e16b261aca2e306a8a63eabbef53f04b48aab44fd8c445d733fc2c5ab51efb4",
-  "exportManifestSha256": "701566aa745efa75c9a9dc4b6dcf5edf427a87f4cdad436661a934528fc8c8e5",
-  "appScript": "/_expo/static/js/web/index-b5ac52218b3f6c00cd177b7cb1fbcfd8.js",
-  "appSha256": "4c260a0eec411a7d035844aef43a42546dc62a693b51baee68bd5677b2865028"
+  "webRelease": "b6a261c1c3cc",
+  "webSource": "5dabd7c49f9c7fd02e2553e6239c2ee6097c6f767ef2d2fe2c98b8320258ed8c",
+  "exportManifestSha256": "ea89f24bab375601a0af5f958698751868037c60a9a29f2b3b575b873c8f8051",
+  "appScript": "/_expo/static/js/web/index-71da022096780a61c0c9bea088226da4.js",
+  "appSha256": "103ed33a364beaf8b485456919bbf7a49c37a29a52db14039456810f1aa618ae"
 }

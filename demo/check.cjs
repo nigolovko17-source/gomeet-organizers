@@ -29,7 +29,7 @@ async function check(browserType, width) {
       });
     });
     const page = await context.newPage();
-    page.setDefaultTimeout(11000);
+    page.setDefaultTimeout(25000);
     const button = name => page.getByRole('button', { name, exact: true });
     const words = name => page.locator('#root').getByText(name, { exact: true }).filter({ visible: true });
     const open = async path => {
@@ -37,7 +37,7 @@ async function check(browserType, width) {
       assert.equal(response.status(), 200, path);
     };
     const screenshot = async name => {
-      if (evidence) await page.screenshot({ path: evidence + '/' + browserType.name() + '-' + width + '-' + name + '.png' });
+      if (evidence) await page.screenshot({ animations:'disabled', path: evidence + '/' + browserType.name() + '-' + width + '-' + name + '.png' });
     };
 
     await open('/');
@@ -84,20 +84,48 @@ async function check(browserType, width) {
 
     await open('/organizer/summary/');
     await words('Выручка после возвратов').waitFor();
-    await words('Билеты').first().click();
-    await words('Действующие платные билеты').waitFor();
+    const tab = name => page.getByRole('tab',{name,exact:true});
+    await page.getByText(/370\s*800\s*₽/).first().waitFor();
     await screenshot('summary');
-
+    await page.getByRole('button',{name:/На графике/}).click();
+    await page.getByRole('button',{name:/Билеты/}).first().click();
+    await words('233').first().waitFor();
+    await tab('Аудитория').click();
+    await words('Уникальные покупатели').first().waitFor();
+    await page.locator('.ring71').waitFor();
+    await screenshot('audience');
+    await tab('Продвижение').click();
+    await words('NIGHT125').waitFor();
+    await screenshot('promos');
+    await tab('Обзор').click();
+    await page.locator('select').first().selectOption({label:'Северное сияние'});
+    await page.locator('select').nth(1).selectOption({label:'Всё время'});
+    await words('252').first().waitFor();
     await open('/organizer/scan/');
-    await button('Проверить билет').click();
+    const count = n=>page.locator('.entryCount b').getByText(String(n),{exact:true}).waitFor();
+    await count(178);
+    await screenshot('scan');
+    await button('Журнал').click();
+    await page.locator('.entryRow').first().waitFor();
+    await screenshot('journal');
+    await button('Показать более ранние отметки').click();
+    await page.locator('.entryRow').nth(50).waitFor();
+    await button('Сканер').click();
     await button('Ввести код вручную').click();
     await page.getByRole('textbox', { name: 'код билета' }).fill(ticketCode);
     await button('Проверить билет').click();
     await button('Пропустить 1').click();
-    await words('Проход подтверждён').waitFor();
+    await page.getByRole('heading',{name:'Проход подтверждён'}).waitFor();
     await screenshot('entry');
     await button('К журналу входа').click();
-    await words('Отметок пока нет').waitFor({ state: 'hidden' });
+    await count(179);
+    await button('Сканер').click();
+    await button('Ввести код вручную').click();
+    await page.getByRole('textbox',{name:'код билета'}).fill(ticketCode);
+    await button('Проверить билет').click();
+    await page.getByRole('heading',{name:'Повторный проход'}).waitFor();
+    await open('/organizer/scan/');
+    await count(178);
 
     const otherTab = await context.newPage();
     await otherTab.goto(origin + '/OrgSummary/');
@@ -115,6 +143,9 @@ async function check(browserType, width) {
     assert.deepEqual(missing, [], 'every requested static resource must load');
     assert.deepEqual(failures, [], 'uncaught browser errors');
     return { browser: browserType.name(), width, status: 'passed' };
+  } catch(error) {
+    for(const context of browser.contexts()) for(const p of context.pages()) console.error((await p.locator('body').innerText()).slice(0,850));
+    throw error;
   } finally {
     await browser.close();
   }

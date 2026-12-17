@@ -16,14 +16,19 @@ const providerId = 'preview-tickets';
 const day = 86400_000;
 const emptySales = { orders:'0', activeOrders:'0', grossTickets:'0', refundedTickets:'0', activeTickets:'0',
   grossTicketMinor:'0', refundedTicketMinor:'0', netTicketMinor:'0', confirmedAdmissionQty:'0', preservedAttendanceBasisQty:'0' };
-const moneyRows = [
-  {netTicketMinor:'1600000', activePaidTickets:'9', activePaidBuyers:'7', confirmedRefunds:'0'},
-  {netTicketMinor:'2040000', activePaidTickets:'11', activePaidBuyers:'8', confirmedRefunds:'2'},
-  {netTicketMinor:'1380000', activePaidTickets:'6', activePaidBuyers:'4', confirmedRefunds:'0'},
-  {netTicketMinor:'1840000', activePaidTickets:'9', activePaidBuyers:'7', confirmedRefunds:'1'},
-  {netTicketMinor:'3120000', activePaidTickets:'18', activePaidBuyers:'15', confirmedRefunds:'1'},
-  {netTicketMinor:'2372000', activePaidTickets:'13', activePaidBuyers:'11', confirmedRefunds:'2'},
+// Daily active ticket counts, ending today in Moscow. Each buyer places one order.
+const sales = [
+  [eventIds.main, 0, [4,7,5,9,10,8,11,14,24,18,31,26,38,47]],
+  [eventIds.prior, 8, [6,9,13,9,7,11,16,9,15,12,23,26,27,19]],
+  [eventIds.empty, 0, [3,6,2,7,4,8,5]],
 ];
+const moscow = 3 * 3600000;
+const midnight = ms => Math.floor((ms + moscow) / day) * day - moscow;
+const scope = (id, row) => !id || row.eventId === id;
+const totals = rows => ({
+  netTicketMinor:sum(rows,'netTicketMinor'), activePaidTickets:sum(rows,'activePaidTickets'),
+  activePaidBuyers:sum(rows,'activePaidBuyers'), confirmedRefunds:sum(rows,'confirmedRefunds'),
+});
 
 function sum(rows, key) {
   return String(rows.reduce((total, row) => total + Number(row[key]), 0));
@@ -61,17 +66,39 @@ export function createEntryFixture() {
     [ticketCodes.pending, { title:'Билет другой площадки · отметка на сверке', providerId, delayed:true }],
   ]);
   const entries = [];
+  function seedJournal(eventId, count, end) {
+    for (let i=0, left=count; left>0; i++) {
+      const qty = Math.min(left, [1,2,1,3,1,1,2][i%7]);
+      entries.push({operationId:randomUUID(), eventId, scannerId:actorId, source:'online',
+        at:offset(end-(i+1)*30000), qty, outcome:'admitted'});
+      left -= qty;
+    }
+  }
+  seedJournal(eventIds.main, 178, 0);
+  seedJournal(eventIds.prior, 184, -8*day+2*3600000);
+  const admitted = id => entries.reduce((n,r) => n + (scope(id,r) && r.source==='online' ? r.qty : 0), 0);
   const receipts = new Map();
   const pendingEntries = new Map();
   let loginOperation;
   const send = (body, status = 200, headers = {}) => ({body, status, headers});
 
-  function metricRows(body) {
-    if (body.p_event_id === eventIds.empty) return [];
-    const from = Date.parse(body.p_from ?? offset(-29 * day));
-    const to = Date.parse(body.p_to ?? at);
-    if (to - from <= day * 1.1) return moneyRows.slice(-3);
-    return moneyRows;
+  const today = midnight(now*1000);
+  const ledger = [];
+  for (const [eventId, daysAgo, daily] of sales) {
+    daily.forEach((tickets, i) => {
+      const date = today - (daily.length-1-i+daysAgo)*day;
+      const duration = Math.min(day,now*1000-date);
+      const buyers = Math.ceil(tickets*.74);
+      for (let j=0; j<buyers; j++) {
+        const qty = j<tickets-buyers ? 2 : 1;
+        ledger.push({eventId, time:date+Math.floor(duration*(j+.5)/buyers),
+          activePaidBuyers:1,activePaidTickets:qty,netTicketMinor:qty*(i%3===0?180000:150000),
+          confirmedRefunds:j===0 && tickets>=9 ? 1 : 0});
+      }
+    });
+  }
+  function metricRows({p_event_id:id,p_from:from,p_to:to}) {
+    return ledger.filter(row => scope(id,row) && (!from || row.time>=Date.parse(from)) && (!to || row.time<Date.parse(to)));
   }
 
   function summary(body) {
@@ -80,9 +107,17 @@ export function createEntryFixture() {
     const sold = sum(rows, 'activePaidTickets');
     const buyers = sum(rows, 'activePaidBuyers');
     const refunds = sum(rows, 'confirmedRefunds');
-    const refundMinor = String(Number(refunds) * 95000);
-    const nativeAdmissions = entries.filter(row => row.source === 'online').length;
-    const admissions = rows.length && body.p_event_id !== eventIds.prior ? nativeAdmissions : 0;
+    const refundMinor = String(Number(refunds) * 150000);
+    // Attribute check-ins to the earliest tickets sold for that event.
+    const remaining = new Map(events.map(({eventId}) => [eventId, admitted(eventId)]));
+    const selected = new Set(rows);
+    let admissions = 0;
+    for (const row of ledger) {
+      const n = Math.min(row.activePaidTickets,remaining.get(row.eventId));
+      if (selected.has(row)) admissions += n;
+      remaining.set(row.eventId,remaining.get(row.eventId)-n);
+    }
+    const returning = Math.round(Number(buyers)*.32);
     return {
       version:'rusu.metrics.v1', eventId:body.p_event_id, identity,
       period:{from:body.p_from,to:body.p_to,timeZone:body.p_timezone}, asOf:body.p_to ?? at,
@@ -91,9 +126,8 @@ export function createEntryFixture() {
         grossTicketMinor:String(Number(net) + Number(refundMinor)), refundedTicketMinor:refundMinor, netTicketMinor:net,
         confirmedAdmissionQty:String(admissions),preservedAttendanceBasisQty:sold}, free:emptySales, legacy:emptySales },
       confirmedRefunds:{count:refunds,tickets:refunds,ticketMinor:refundMinor,feeMinor:String(Number(refunds) * 10000)},
-      paidBuyers:{ active:buyers, new:String(Math.max(0,Number(buyers) - 8)), returning:String(Math.min(Number(buyers),8)) },
-      lifetime:{netTicketMinor:body.p_event_id === eventIds.empty ? '0' : sum(moneyRows,'netTicketMinor'),
-        activePaidOrders:body.p_event_id === eventIds.empty ? '0' : sum(moneyRows,'activePaidBuyers')},
+      paidBuyers:{ active:buyers, new:String(Number(buyers)-returning), returning:String(returning) },
+      lifetime:{netTicketMinor:sum(ledger,'netTicketMinor'),activePaidOrders:sum(ledger,'activePaidBuyers')},
       attendancePolicy:'preserved_history_basis_pending_ui_decision',
     };
   }
@@ -103,29 +137,44 @@ export function createEntryFixture() {
     const rows = metricRows(body);
     const start = Date.parse(from ?? offset(-29 * day));
     const end = Date.parse(to ?? at);
-    const points = rows.map((row, i) => ({
-      at:new Date(Math.floor(start + i * (end - start) / rows.length)).toISOString(),
-      relativeDay:body.p_axis === 'before' ? i - rows.length : null, ...row,
+    const groups = new Map();
+    const eventTime = id => Date.parse(events.find(e=>e.eventId===id)?.startsAt);
+    for (const row of rows) {
+      let time = midnight(row.time);
+      if (body.p_grain==='hour') time = Math.floor(row.time/3600000)*3600000;
+      if (body.p_grain==='month') {
+        const d = new Date(time + moscow);
+        time = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)-moscow;
+      }
+      if (!groups.has(time)) groups.set(time,[]);
+      groups.get(time).push(row);
+    }
+    const points = [...groups.keys()].sort((a,b)=>a-b).map(time => ({
+      at:new Date(time).toISOString(),
+      relativeDay:body.p_axis==='before' ? (midnight(time)-midnight(eventTime(body.p_event_id)))/day : null,
+      ...totals(groups.get(time)),
     }));
-    const current = { from, to, netTicketMinor:sum(rows,'netTicketMinor'), activePaidTickets:sum(rows,'activePaidTickets'),
-      activePaidBuyers:sum(rows,'activePaidBuyers'), activePaidOrders:sum(rows,'activePaidBuyers') };
-    const previousEnd = body.p_compare_event_id ? end - 8 * day : start;
-    const previous = {...current, from:new Date(previousEnd - (end - start)).toISOString(), to:new Date(previousEnd).toISOString(),
-      netTicketMinor:rows.length ? '9140000' : '0',activePaidTickets:rows.length ? '54' : '0',activePaidBuyers:rows.length ? '46' : '0',
-      activePaidOrders:rows.length ? '46' : '0'};
+    function windowTotals(from,to,id) {
+      const {netTicketMinor,activePaidTickets,activePaidBuyers} = totals(metricRows({p_event_id:id,p_from:from,p_to:to}));
+      return {from,to,netTicketMinor,activePaidTickets,activePaidBuyers,activePaidOrders:activePaidBuyers};
+    }
+    const current = windowTotals(from,to,body.p_event_id);
+    const previousEnd = body.p_compare_event_id ? end-eventTime(body.p_event_id)+eventTime(body.p_compare_event_id) : start;
+    const previous = windowTotals(new Date(previousEnd-(end-start)).toISOString(), new Date(previousEnd).toISOString(),
+      body.p_compare_event_id ?? body.p_event_id);
     return {version:'rusu.metrics.details/1', identity, eventId:body.p_event_id, previousEventId:body.p_compare_event_id,
       period:{from,to,timeZone:'Europe/Moscow'}, asOf:to ?? at,grain:body.p_grain,axis:body.p_axis,comparisonMode:body.p_comparison,
       series:points.length ? {status:'ready',points} : {status:'empty_window',points:[]},
       comparison:from ? {status:'ready',windows:{current,previous}} : {status:'whole_history',windows:null},
-      capacity:{paid:body.p_event_id ? {kind:'limited',value:'150'} : {kind:'unknown'}, free:{kind:'unknown'}},
-      audience:{followersNow:rows.length ? '16' : '0',savedNow:rows.length ? '13' : '0'},
+      capacity:{paid:body.p_event_id ? {kind:'limited',value:'320'} : {kind:'unknown'}, free:{kind:'unknown'}},
+      audience:{followersNow:'1842',savedNow:body.p_event_id ? '186' : '558'},
       refundStatuses:{requested:'0',under_review:rows.length ? '2' : '0',approved:'0',rejected:'0',bank_pending:'0',failed:'0',cancelled:'0'},
     };
   }
 
   function attendance(eventId) {
-    const entered = eventId === eventIds.main ? entries.filter(row => row.source === 'online').length : 0;
-    const basis = eventId === eventIds.empty ? 0 : 66;
+    const entered = admitted(eventId);
+    const basis = Number(sum(metricRows({p_event_id:eventId}),'activePaidTickets'));
     return {version:'rusu.metrics.attendance.v2',basisVersion:'entered_plus_qualified_operational_remaining_per_order/1',
       sourceVersion:'r7.units_canonical_admission_refund/1',scope:'all_time',identity,eventId,asOf:at,
       ended:eventId === eventIds.prior,coverage:'complete',unknownOrders:'0',
@@ -138,7 +187,10 @@ export function createEntryFixture() {
     const expand = value => new Date(value).toISOString().replace('Z','000Z');
     const {from,to} = query.period ?? {};
     const asOf = expand(Math.max(Date.now(), Date.parse(to) + 1000 || 0));
-    const eventIdsInScope = query.scope?.eventIds ?? [eventIds.main];
+    const eventIdsInScope = query.scope?.eventIds ?? Object.values(eventIds);
+    const uses = metricRows({p_event_id:eventIds.main}).slice(-6)
+      .filter(r=>(!from || r.time>=Date.parse(from)) && (!to || r.time<Date.parse(to)));
+    const amount = Number(sum(uses,'netTicketMinor'));
     return { ...query, asOf, snapshot:{kind:'single_statement',asOf},eventIds:eventIdsInScope,
       basis:{periodUsage:'recognized_live_confirmed_application_gross',lifetimeCapacity:'all_confirmed_applications_and_current_reservations',group:'unavailable_source_has_no_group'},
       usageObservation:{status:'observed',observedFrom:from ? expand(from) : null,observedTo:to ? expand(to) : asOf,collectionCoverage:'not_asserted'},
@@ -147,7 +199,8 @@ export function createEntryFixture() {
         version:'1',group:null,createdAt:expand(offset(-10 * day)),updatedAt:expand(offset(-day)),
         lifetime:{usageLimit:'30',confirmedApplicationLimitUsed:'6',activeReservations:'1',confirmedRemaining:'24',quoteRemaining:'23'},
         status:{enabled:true,window:'current',confirmedLimit:'available',quoteCapacity:'available'},
-        periodUsage:{confirmedUses:'6',grossDiscountMinor:'75000',grossPurchaseMinor:'1140000',netPurchaseMinor:'1000000'},
+        periodUsage:{confirmedUses:String(uses.length),grossDiscountMinor:String(uses.length*12500),
+          grossPurchaseMinor:String(amount+uses.length*12500),netPurchaseMinor:String(amount)},
       }] : [],
     };
   }
@@ -163,7 +216,12 @@ export function createEntryFixture() {
       case 'invitations': return response({items:[],next:null});
       case 'externalPending': return response({items:[...pendingEntries.values()]
         .map(row => row.pendingOperation).filter(item => item.eventId === query.eventId),next:null});
-      case 'journal': return response({items:rows,next:null,externalQty:rows.filter(row => row.source === 'external').length});
+      case 'journal': {
+        const start = query.after ? rows.findIndex(row=>row.operationId===query.after)+1 : 0;
+        const items = rows.slice(start,start+(query.limit ?? 50));
+        return response({items,next:start+items.length<rows.length ? items.at(-1).operationId : null,
+          externalQty:rows.filter(row => row.source === 'external').length});
+      }
       case 'reconcile': {
         const pending = pendingEntries.get(query.operationId);
         const settled = receipts.get(query.operationId);
@@ -221,7 +279,8 @@ export function createEntryFixture() {
     }
     if (route === '/rest/v1/events' && method === 'GET') {
       const eventFilter = url.searchParams.get('id');
-      const publicEvents = events.filter(event => !eventFilter || eventFilter === 'eq.' + event.eventId)
+      const publicEvents = events.filter(event => !eventFilter || eventFilter === 'eq.' + event.eventId
+          || (eventFilter.startsWith('in.(') && eventFilter.slice(4,-1).split(',').includes(event.eventId)))
         .map(event => ({id:event.eventId,title:event.title,created_by:actorId,status:'published',starts_at:event.startsAt,ends_at:event.endsAt,cover_url:null}));
       return send(rawHeaders.accept?.includes('object+json') ? publicEvents[0] ?? null : publicEvents);
     }
@@ -247,16 +306,16 @@ export function createEntryFixture() {
       case 'organizer_metric_details_v1': return send(details(body));
       case 'organizer_metric_attendance_v2': return send(attendance(body.p_event_id));
       case 'organizer_outbound_metrics_v1': {
-        const empty = body.p_event_id === eventIds.empty;
+        const empty = !metricRows(body).length || (body.p_event_id && body.p_event_id!==eventIds.main);
         const external = entries.filter(row => row.source === 'external').length;
-        return send({version:'organizer-outbound-metrics/1',csvAdmissions:empty ? '0' : '7',providerAdmissions:empty ? '0' : String(12 + external),
+        return send({version:'organizer-outbound-metrics/1',csvAdmissions:'0',providerAdmissions:empty ? '0' : String(external),
           channels:empty ? [] : [{providerId,label:'Билетная площадка',soldTickets:'18',grossAmountMinor:'2700000',refundedTickets:'2',
-            refundAmountMinor:'300000',admissions:String(12 + external),unissuedRefunds:'0',unissuedRefundAmountMinor:'0'}]});
+            refundAmountMinor:'300000',admissions:String(external),unissuedRefunds:'0',unissuedRefundAmountMinor:'0'}]});
       }
       case 'organizer_metric_promos_v1': return send(promotions(query));
       case 'event_entry_v1': case 'event_entry_unified_v1': return sendEntry(query);
       case 'event_offline_journal_v2': return send({version:'entry-offline-journal/2',eventId:body.p_event_id ?? query?.eventId ?? eventIds.main,
-        canonicalQty:entries.filter(row => row.source === 'online').length,items:[]});
+        canonicalQty:admitted(body.p_event_id ?? query?.eventId ?? eventIds.main),items:[]});
       case 'get_test_organizer_access': return send({allowed:false,testOnly:true,expiresAt:null});
       case 'privacy_disclosure_revision_v1': return send('fixture-revision');
       case 'my_legacy_achievement_awards_v1': case 'my_order_service_notices': return send([]);
@@ -268,7 +327,7 @@ export function createEntryFixture() {
 
   const sendEntry = query => query ? entry(query) : send({code:'PREVIEW_ENTRY_REQUEST_MISSING'},400);
   function resetEntry() {
-    entries.length = 0;
+    entries.splice(0,receipts.size);
     receipts.clear();
     pendingEntries.clear();
     for (const ticket of tickets.values()) {

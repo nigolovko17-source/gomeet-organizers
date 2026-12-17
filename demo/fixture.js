@@ -1,5 +1,5 @@
 // Adapted from the December GoMeet Web editor preview.
-import { createEntryFixture, eventIds } from './entry-fixture.js';
+import { createEntryFixture, eventIds } from './entry-fixture.js?v=b6a261c1c3cc';
 import { eventAssets } from './event-assets.js';
 
 const randomUUID = () => crypto.randomUUID();
@@ -163,7 +163,7 @@ export function createFixture() {
       const fields = { age_limit: '18+', emoji: '♪', palette: 'jazz', is_free: false, price_min: 120000,
         city: 'Новосибирск', venues: { name: 'Студия «Полночь»', lat: null, lng: null } };
       const decorate = event => ({
-        ...fields, ...event, cover_url: eventCovers.get(event.id),
+        ...fields, ...event, cover_url: new URL(eventCovers.get(event.id), location.origin).href,
         description: 'Музыка и свет в небольшом зале. Начинаем вечером.',
         organizer_name: savedProfile.name,
       });
